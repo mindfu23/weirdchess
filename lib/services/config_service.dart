@@ -28,7 +28,7 @@ extension LlmProviderExtension on LlmProvider {
       case LlmProvider.anthropic:
         return 'claude-haiku-4-5-20251001';
       case LlmProvider.openai:
-        return 'gpt-4o-mini';
+        return 'gpt-6-luna';
       case LlmProvider.google:
         return 'gemini-2.5-flash';
     }
@@ -45,6 +45,10 @@ const Map<String, String> kRetiredModels = {
   'claude-3-5-haiku-20241022': 'claude-haiku-4-5-20251001',
   'claude-3-sonnet-20240229': 'claude-sonnet-4-5-20250929',
   'claude-3-opus-20240229': 'claude-opus-4-1-20250805',
+  'gpt-4o-mini': 'gpt-6-luna',
+  'gpt-4o': 'gpt-6-luna',
+  'gpt-4.1': 'gpt-6-luna',
+  'gpt-4.1-mini': 'gpt-6-luna',
   'gemini-1.5-flash': 'gemini-2.5-flash',
   'gemini-1.5-pro': 'gemini-2.5-pro',
   'gemini-2.0-flash': 'gemini-2.5-flash',

@@ -57,7 +57,7 @@ type Provider = 'anthropic' | 'openai' | 'google';
 /** The only model each provider may be called with (cheap, matches the app's defaults). */
 const ALLOWED_MODELS: Record<Provider, string> = {
   anthropic: 'claude-haiku-4-5-20251001',
-  openai: 'gpt-4o-mini',
+  openai: 'gpt-6-luna',
   google: 'gemini-2.5-flash',
 };
 
@@ -79,6 +79,10 @@ const LEGACY_MODEL_PROVIDER: Record<string, Provider> = {
   'claude-3-opus-20240229': 'anthropic',
   'claude-sonnet-4-5-20250929': 'anthropic',
   'claude-opus-4-1-20250805': 'anthropic',
+  'gpt-4o-mini': 'openai',
+  'gpt-4o': 'openai',
+  'gpt-4.1': 'openai',
+  'gpt-4.1-mini': 'openai',
   'gemini-1.5-flash': 'google',
   'gemini-1.5-pro': 'google',
   'gemini-2.0-flash': 'google',
@@ -156,7 +160,9 @@ async function callOpenAI(apiKey: string, model: string, system: string, prompt:
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
       model,
-      max_tokens: MAX_TOKENS,
+      max_completion_tokens: MAX_TOKENS,
+      // Luna thinks by default; hidden reasoning would use up MAX_TOKENS and return empty commentary.
+      reasoning_effort: 'none',
       messages: [
         { role: 'system', content: system },
         { role: 'user', content: prompt },

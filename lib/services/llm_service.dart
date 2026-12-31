@@ -483,7 +483,9 @@ Generate a brief (1-2 sentence) commentary on this move in character.''';
       },
       body: jsonEncode({
         'model': config.model,
-        'max_tokens': config.maxTokens,
+        'max_completion_tokens': config.maxTokens,
+        // Luna thinks by default; hidden reasoning would use up the limit.
+        if (config.model.startsWith('gpt-6-luna')) 'reasoning_effort': 'none',
         'messages': [
           {'role': 'system', 'content': personality},
           {'role': 'user', 'content': prompt},
